@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: header('合同')"/>
+    <style>
+        p{
+            text-indent:2em;
+        }
+        .interval{
+            margin: 5px 0;
+        }
+        .sdd{
+            float: right;
+        }
+    </style>
+</head>
+<body class="gray-bg">
+<div class="container-div">
+    <div class="col-sm-12 select-table table-striped">
+        <table id="bootstrap-table" th:object="${tContract}">
+            <h2 style="text-align: center">购房协议书</h2>
+            <div>
+                <div class="interval">
+                    卖方:&nbsp;
+                    <span th:text="*{contractSeller}"></span>
+                    &nbsp;(简称甲方)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    身份证号码:&nbsp;
+                    <span th:text="*{contractSellerCid}"></span>
+                </div>
+                <div class="interval">
+                    买方:&nbsp;
+                    <span th:text="*{contractBuyer}"></span>
+                    &nbsp;(简称乙方)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;身份证号码:&nbsp;
+                    <span th:text="*{contractBuyerCid}"></span>
+                </div>
+            </div>
+            <div>
+                <p>
+                    根据《中华人民共和国经济合同法》《中华人民共和国城
+                    市房地产管理法》及其他有关法律、法规之规定，甲、乙双方
+                    在平等、自愿、协商一致的基础上，就乙方向甲方购买房产签
+                    订本协议，以资共同信守执行。
+                </p>
+                <p>
+                    第一条乙方同意购买甲方拥有的座落在
+                    <span th:text="*{contractPosition}"></span>
+                    拥有的房产，建筑面积为
+                    <span th:text="*{contractArea}"></span>
+                    平方米。
+                </p>
+                <p>
+                    第二条经双方友好协商，上述房产的交易价格为:单价:
+                    人民币
+                    <span th:text="*{contractPriceSquare}"></span>
+                    元/平方米，总价:人民币
+                    <span th:text="*{contractPriceInFigures}"></span>
+                    元整(大写:
+                    <span th:text="*{contractCapitalPrice}"></span>
+                    )。
+                </p>
+                <p>
+                    第三条本合同签定之日，乙方向甲方支付人民币
+                    <span th:text="*{contractPriceInFigures}"></span>
+                    元整，作为购房定金。甲方在收到乙方购房定金后，在
+                    <span th:text="*{contractBreachOfContract}"></span>
+                    内将房产姓名更改为乙方。更名完成后乙方拿到更名合同时
+                    将全款汇入甲方指定账户。
+                </p>
+                <p>
+                    第四条甲、乙双方合同签定后，若乙方中途违约，应书面
+                    通知甲方，甲方应在
+                    <span th:text="*{contractPricePayDate}"></span>
+                    日内将乙方的已付款(不记利息)返还
+                    给乙方，但购房定金归甲方所有。若甲方中途违约，应书面通
+                    知乙方，并自违约之日起
+                    <span th:text="*{contractPriceName}"></span>
+                    日内应以乙方所付双倍定金及已
+                    付款(不记利息)返还给乙方。
+                </p>
+                <p>
+                    第五条其他约定:   <span th:text="*{contractOther}"></span>
+                </p>
+                <p>
+                    第六条本合同发生 争议的解决方式:在履约过程中发生
+                    的争议，双方可通过协商、诉讼方式解决。
+                </p>
+                <p>
+                    第七条本合同未尽事宜，甲乙双方可另行约定，其补充约
+                    定经双方签章与本合同同具法律效力。
+                </p>
+            </div>
+            <div  >
+                <div class="interval">卖方(甲方):&nbsp;
+                    <span th:text="*{contractSeller}"></span>
+                </div>
+                <div class="interval">买方(乙方):&nbsp;
+                    <span th:text="*{contractBuyer}"></span>
+                </div>
+                <div class="interval">卖方地址:&nbsp;
+                    <span th:text="*{contractSellerAddres}"></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;电话:&nbsp;
+                     <span th:text="*{contractSellerPhone}"></span>
+                </div>
+                <div class="interval">买方地址:&nbsp;
+                    <span th:text="*{contractBuyerAddres}"></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;电话:&nbsp;
+                    <span th:text="*{contractBuyerPhone}"></span>
+                </div>
+            </div>
+            <div class="interval sdd">
+                日期:&nbsp;<span th:text="*{contractDate}"></span>
+            </div>
+        </table>
+    </div>
+
+</div>
+<th:block th:include="include :: footer"/>
+<script th:inline="javascript">
+
+</script>
+</body>
+</html>
